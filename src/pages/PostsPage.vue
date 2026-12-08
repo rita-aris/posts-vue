@@ -11,9 +11,7 @@
     </MyModal>
     <PostsList :posts="sortedAndSearchedPosts" @remove="removePost" v-if="!isPostsLoading" :searchQuery="searchQuery" />
     <MyLoader v-else />
-    <!--Если нужна постраничная пагинация, добавь компонент MyPagination, функции changePage, page -->
-    <!--<MyPagination :totalPages="totalPages" :page="page" @change="changePage" />-->
-    <div class="observer" v-intersection="loadMorePosts"></div>
+    <MyPagination :totalPages="totalPages" :page="page" @change="changePage" />
   </div>
 </template>
 
@@ -64,23 +62,9 @@ export default {
         this.isPostsLoading = false;
       }
     },
-    async loadMorePosts() {
-      try {
-        this.page = this.page + 1;
-        const response = await fetch(`https://jsonplaceholder.typicode.com/posts?_limit=${this.limit}&_page=${this.page}`);
-        this.totalPages = Math.ceil(response.headers.get('X-Total-Count') / this.limit);
-        const posts = await response.json();
-        this.posts = [...this.posts, ...posts];
-      } catch (e) {
-        console.error(e);
-      }
-    },
-    // changePage(pageNumber) {
-    //   this.page = pageNumber;
-    // }
-  },
-  mounted() {
-    this.fetchPosts();
+    changePage(pageNumber) {
+      this.page = pageNumber;
+    }
   },
   computed: {
     sortedPosts() {
@@ -96,10 +80,13 @@ export default {
       return this.sortedPosts;
     }
   },
+  mounted() {
+    this.fetchPosts();
+  },
   watch: {
-    // page() {
-    //   this.fetchPosts();
-    // }
+    page() {
+      this.fetchPosts();
+    }
   }
 }
 </script>
@@ -111,9 +98,6 @@ export default {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-}
-.observer {
-  height: 30px;
 }
 @media screen and (max-width: 480px) {
   .top-bar {

@@ -2,6 +2,7 @@
   <nav>
     <RouterLink to="/" exact-active-class="active">Главная</RouterLink>
     <RouterLink to="/posts" exact-active-class="active">Посты</RouterLink>
+    <RouterLink to="/store" exact-active-class="active">Посты Store</RouterLink>
     <RouterLink to="/about" exact-active-class="active">О приложении</RouterLink>
   </nav>
 </template>
