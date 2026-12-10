@@ -2,9 +2,9 @@
   <div>
     <h1>Страница с постами</h1>
     <div class="top-bar">
-<!--      <MyInput customClass="input_search" placeholder="Поиск по названию..." v-model="searchQuery" v-focus />-->
-<!--      <MyButton @click="showModal">Создать пост</MyButton>-->
-<!--      <MySelect v-model="selectedSort" :options="sortOptions" v-if="sortedAndSearchedPosts.length > 0" />-->
+      <MyInput customClass="input_search" placeholder="Поиск по названию..." :model-value="searchQuery" @update:model-value="setSearchQuery" v-focus />
+      <MyButton @click="showModal">Создать пост</MyButton>
+      <MySelect :model-value="selectedSort" @update:model-value="setSelectedSort" :options="sortOptions" v-if="sortedAndSearchedPosts.length > 0" />
     </div>
     <MyModal v-model:show="isModalVisible">
       <PostForm @create="createPost" />
@@ -32,7 +32,9 @@ export default {
   methods: {
     ...mapMutations({
       setPage: 'posts/setPage',
-      removePost: 'posts/removePost'
+      removePost: 'posts/removePost',
+      setSearchQuery: 'posts/setSearchQuery',
+      setSelectedSort: 'posts/setSelectedSort',
     }),
     ...mapActions({
       loadMorePosts: 'posts/loadMorePosts',
